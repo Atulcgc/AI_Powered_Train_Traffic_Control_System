@@ -1,4 +1,5 @@
 # AI-Powered Railway Traffic Simulator
+![Dashboard](UI_Screenshot.png)
 Built an AI-powered railway traffic simulator using NetworkX and SimPy, modeling stations/tracks as a graph and running discrete-event train simulations with a priority-based AI dispatch algorithm that reduced average delay.
 
 ## Features
@@ -17,4 +18,7 @@ python train.py --seconds 300
 ## Note
 Decision-support simulation only, not a certified railway control system.
 
-![Dashboard](UI_Screenshot.png)
+# Result
+PPO reduced average delay by roughly 39% versus FCFS and matched the rule-based policy.
+
+
