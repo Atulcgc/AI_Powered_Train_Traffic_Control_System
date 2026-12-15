@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Powered Precise Train Traffic Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ea580c;--a:#f59e0b;--g:#059669;--r:#dc2626;--ink:#1c1917;--mut:#78716c;--card:#fff;--cream:#fff7ed;--ln:#fed7aa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#ffedd5 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e0e7ff 0,transparent 55%),#f4f6fa;background-attachment:fixed}
+header{background:#ffffffd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding:16px 0;position:sticky;top:0;z-index:20}
+.w{max-width:1600px;margin:0 auto;padding:0 40px}header .w{display:flex;align-items:center;gap:16px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;box-shadow:0 8px 18px #ea580c55}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}.sub{font-size:12px;letter-spacing:.1em;color:var(--mut);margin-top:4px}
+.pills{margin-left:auto;display:flex;gap:12px}.pill{padding:8px 14px;border-radius:10px;font-size:13px;border:1px solid;transition:.3s}
+.p1{background:#ecfdf5;color:var(--g);border-color:#a7f3d0}.p2{background:var(--cream);color:var(--o);border-color:var(--ln)}.p3{background:#f8fafc;color:var(--mut);border-color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:12px;min-width:160px;text-align:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--g);box-shadow:0 0 0 0 #05966988;animation:pl 1.6s infinite}@keyframes pl{70%{box-shadow:0 0 0 9px #0596690}100%{box-shadow:0 0 0 0 #0596690}}
+main{display:grid;grid-template-columns:486px 1fr;gap:30px;padding:28px 40px;max-width:1600px;margin:auto;align-items:start}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 2px 6px #0000000a,0 12px 32px -12px #0f172a1f;border:1px solid #eef0f4;margin-bottom:26px;transition:box-shadow .3s,transform .3s}.card:hover{box-shadow:0 2px 6px #0000000a,0 18px 40px -12px #0f172a30}
+.ch{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;margin-bottom:16px}
+.ic{background:linear-gradient(135deg,#ffedd5,#fed7aa);color:var(--o);border-radius:10px;padding:8px;font-size:15px;font-weight:800}
+.box{background:var(--cream);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:22px}
+.lab2{color:#9a3412;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:14px;margin:12px 0}input[type=number]{width:104px;height:50px;border:1px solid var(--ln);border-radius:12px;text-align:center;font:800 18px inherit;background:#fff}
+.hint{font-size:13px;color:var(--mut);font-weight:500}input[type=range]{width:100%;accent-color:var(--o)}
+.seg{display:flex;gap:8px;background:#eef2f7;padding:8px;border-radius:14px;margin-top:10px}
+button{font-family:inherit}.seg button{flex:1;height:48px;border:0;border-radius:10px;background:#fff;font:800 15px inherit;cursor:pointer;color:var(--ink);transition:.2s}.seg button.on{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;box-shadow:0 6px 14px #ea580c55}
+.fail{width:100%;margin-top:18px;height:56px;border-radius:14px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font:800 16px inherit;cursor:pointer;transition:.2s}.fail:hover{transform:translateY(-1px);box-shadow:0 8px 18px #dc262630}.fail:active{transform:scale(.99)}
+.tg{display:flex;gap:8px;margin-top:14px}.tg button{flex:1;height:44px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;font:800 12px inherit;cursor:pointer;color:var(--mut);transition:.2s}.tg button.on{background:var(--cream);border-color:var(--o);color:var(--o)}
+.ctl{display:flex;gap:10px;margin-top:16px}.ctl button,.ctl select{flex:1;height:44px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;font:800 13px inherit;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:26px}
+.k{background:#fff;border-radius:18px;padding:18px 20px;border-left:5px solid;box-shadow:0 2px 6px #0000000a,0 12px 28px -14px #0f172a26;transition:transform .25s}.k:hover{transform:translateY(-3px)}
+.k small{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;letter-spacing:.08em;font-weight:800}
+.k b{font-size:38px;font-weight:800;display:block;margin-top:10px;font-variant-numeric:tabular-nums}.k b i{font-size:15px;color:var(--mut);font-style:normal;margin-left:6px}.k em{font-style:normal;color:var(--g);font-size:13px;font-weight:800}
+.legend{margin-left:auto;display:flex;gap:16px;font-size:13px;background:#f8fafc;padding:10px 16px;border-radius:10px}.legend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.day{height:5px;background:#eef2f7;border-radius:5px;overflow:hidden;margin:-4px 0 14px}.day i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fdba74,#ea580c);border-radius:5px}
+.sch{position:relative;background:linear-gradient(180deg,#f8fafc,#eef2f7);border-radius:20px;height:300px;overflow-x:auto;overflow-y:hidden;border:1px solid #e8ecf2;scroll-behavior:smooth}.sch>div{position:relative;height:100%}
+.tr{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;transition:opacity .35s}.tr.off{opacity:0;visibility:hidden}
+.lab{position:absolute;left:0;transform:translateX(-50%);background:#ffffffeb;backdrop-filter:blur(6px);border:1.5px solid #fdba74;border-radius:10px;padding:4px 11px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px #0f172a1a;transition:top .45s cubic-bezier(.4,0,.2,1),border-color .3s;pointer-events:none}
+.lab small{display:block;font-size:9px;color:var(--mut);font-weight:700;letter-spacing:.03em}.tr.held .lab{border-color:#f97316;background:#fff7ed}
+.lab:after{content:'';position:absolute;left:50%;bottom:-6px;width:2px;height:6px;background:#fdba74;transform:translateX(-50%)}
+.bd{position:absolute;left:-26px;top:141px;width:52px;height:20px;border-radius:9px 11px 11px 9px;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 7px 10px -4px #0f172a55,inset 0 1px 0 #ffffff66;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.bd:before{content:'';position:absolute;right:3px;top:7px;width:6px;height:6px;border-radius:50%;background:#fde68a;box-shadow:0 0 10px 3px #fde68aaa}
+.bd:after{content:'';position:absolute;left:6px;right:14px;top:5px;height:6px;border-radius:2px;background:repeating-linear-gradient(90deg,#ffffffcc 0 6px,transparent 6px 10px)}
+.tr.cargo .bd:after{top:4px;height:10px;background:repeating-linear-gradient(90deg,#00000033 0 2px,transparent 2px 13px)}
+.tr.dn .bd{transform:scaleX(-1)}.tr.held .bd{transform:translateY(-52px)}.tr.held.dn .bd{transform:translateY(-52px) scaleX(-1)}
+.st-ring{transform-origin:center;transform-box:fill-box;animation:ring 1.8s ease-out infinite}@keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.sig{transition:fill .3s}
+.insp{display:flex;align-items:center;gap:18px;background:var(--cream);border:1px solid var(--ln);border-radius:16px;padding:16px 20px;margin-top:20px}
+.insp .ic{background:#fff;font-size:20px;padding:10px 16px}.insp button{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;font:800 14px inherit;cursor:pointer;transition:.2s}.insp button:hover{border-color:var(--o);color:var(--o)}
+.feed{height:340px;overflow-y:auto}.ev{display:flex;gap:14px;border:1px solid #eee;border-radius:16px;padding:14px 16px;margin-bottom:12px;background:#fff;animation:sl .45s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.ev .ic{height:34px;width:34px;text-align:center}.ev.i .ic{background:#eef2ff;color:#4f46e5}.ev.x{border-color:#fecaca;background:#fffafa}.ev.x .ic{background:#fee2e2;color:var(--r)}.ev time{font:500 12px 'JetBrains Mono',monospace;color:var(--mut);display:block;margin-top:6px}
+.live{margin-left:auto;font-size:11px;background:#ecfdf5;color:var(--g);border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px}
+table.h{width:100%;border-collapse:collapse;font-size:13px}table.h td,table.h th{padding:9px 6px;border-bottom:1px solid #eee;text-align:left}table.h button{border:1px solid var(--ln);background:var(--cream);color:var(--o);border-radius:8px;padding:5px 10px;font:800 12px inherit;cursor:pointer}
+svg text{font-family:inherit}@media(max-width:1100px){main{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="w"><div class="logo">T</div><div><h1>AI-Powered Precise Train Traffic Control</h1><div class="sub">DECISION SUPPORT SYSTEM / SECTION OPTIMISER</div></div>
+<div class="pills"><div class="pill p1"><span class="dot"></span>Simulation Live</div><div class="pill p2" id="pol">PPO Policy Active</div><div class="pill p3" id="clk">ID: SECT-101-DL</div></div></div></header>
+<main><div>
+<div class="card"><div class="ch"><span class="ic">SL</span>Section Configurator</div>
+<div class="box"><div class="lab2">Configure Railway Stations</div><div class="row"><input id="n" type="number" min="2" max="12" value="5"><span style="font-size:18px">Stations</span></div>
+<div class="hint">Enter any station count (2-12). The schematic and Marey chart update to exactly that section size.</div></div>
+<div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800"><span>Traffic Load</span><span id="lv" style="color:var(--o);font:500 14px 'JetBrains Mono'">30 Trains/Day</span></div>
+<input id="ld" type="range" min="10" max="60" value="30" style="margin:14px 0 6px"><div style="display:flex;justify-content:space-between" class="hint"><span>Low Density</span><span>Near Saturated (50+)</span></div>
+<div class="lab2" style="margin:26px 0 4px">Control Algorithm Policy</div>
+<div class="seg"><button id="bf">Manual (FCFS)</button><button id="ba" class="on">AI-Optimized (PPO)</button></div>
+<div class="tg"><button id="tw" class="on">Two-way traffic</button><button id="di" class="on">Random disruptions</button><button id="tt">Timetable CSV</button></div>
+<div class="ctl"><button id="pz">Pause</button><select id="sp"><option value="10">10 min/s</option><option value="40" selected>40 min/s</option><option value="120">120 min/s</option><option value="400">400 min/s</option></select></div>
+<button class="fail" id="fl">Inject Signal Failure (20-min lag)</button><button class="fail" id="bk" style="margin-top:10px;background:#fffbeb;border-color:#fde68a;color:#92400e">Inject Train Breakdown (20 min)</button></div>
+<div class="card"><div class="ch"><span class="ic">AI</span>AI Justification Engine<span class="live">LIVE STREAM</span></div><div class="feed" id="feed"></div></div></div>
+<div><div class="kpis" id="kpis"></div>
+<div class="card"><div class="ch"><span class="ic">TR</span><div>Active Section Track Schematic &amp; Loop Occupancy<div class="hint" style="font-size:13px;margin-top:4px">Physical Segment Digital Twin (Click stations to inspect and configure)</div></div>
+<div class="legend"><span style="--c:var(--o)">Express</span><span style="--c:var(--a)">Cargo</span><span style="--c:var(--g)">Clear</span><span style="--c:var(--r)">Danger</span></div></div>
+<div class="day"><i id="dayb"></i></div><div class="sch"><div id="sch"></div></div>
+<div class="insp"><span class="ic">i</span><div id="ins"></div><span class="hint" id="av" style="margin-left:auto;color:var(--g);font-weight:800"></span><button id="tm">Toggle Maintenance Siding</button></div></div>
+<div class="card"><div class="ch"><span class="ic">MC</span>Live Marey Chart (String Plot)<div class="legend"><span style="--c:var(--o)">Premium Trains (Rajdhani)</span><span style="--c:var(--a)">Goods Freight</span></div></div>
+<svg id="mc" viewBox="0 0 1000 400" style="width:100%;background:linear-gradient(180deg,#f8fafc,#f1f5f9);border-radius:16px"></svg>
+<div style="display:flex;justify-content:space-between;margin-top:16px" class="hint"><span>X-Axis: Operating Timeline (00:00 - 24:00)</span><span>Y-Axis: Stations Sequence (Down to Up)</span></div></div></div>
+<div class="card" style="grid-column:1/-1"><div class="ch"><span class="ic">DB</span>Run History (SQLite) <span class="hint" style="margin-left:auto">finished days are saved automatically - click Replay</span></div><table class="h" id="hist"></table></div></main>
+<script>
+const $=id=>document.getElementById(id),S={n:5,load:30,policy:'ppo',twoway:true,disrupt:true,tt:false,maint:[]},SP=210,X0=100,NS='http://www.w3.org/2000/svg';
+let D=null,Tr=0,sel=0,shown=0,sid=null,es=null,mode='live',paused=false,spd=40,last=performance.now(),sig='',els={},ldEls=[],sgEls=[],scEls=[],cache={},mcSig='',mcLines={},mcCur=null,lastMc=0,lastInfo=0;
+const hm=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const set=(el,k,v)=>{if(cache[k]!==v){cache[k]=v;el.textContent=v}};
+async function start(){if(es)es.close();mode='live';paused=false;$('pz').textContent='Pause';shown=0;$('feed').innerHTML='';D=null;Tr=0;sig='';mcSig='';
+ const r=await post('/api/live/start',{...S,speed:spd}),j=await r.json();if(!r.ok){alert(j.error);return}
+ sid=j.sid;es=new EventSource('/api/live/'+sid);es.onmessage=e=>{const d=JSON.parse(e.data);if(!D)Tr=0;D=d;sel=Math.min(sel,D.stations.length-1);kpis();if(D.done){es.close();hist()}}}
+/* ---- KPI cards (built once, text updated in place) ---- */
+const KD=[['THROUGHPUT','UP','#ea580c'],['AVG DELAY','TM','#f59e0b'],['RE-OPT SPEED','AI','#f97316'],['SAFETY STATUS','OK','#dc2626']];
+$('kpis').innerHTML=KD.map((k,i)=>`<div class="k" style="border-color:${k[2]}"><small><span>${k[0]}</span><span>${k[1]}</span></small><b><span id="kv${i}">--</span><i id="ku${i}"></i></b><em id="ke${i}"></em></div>`).join('');
+function kpis(){const m=D.metrics,b=D.base,dl=(m.delay!=null&&b.delay>0.05)?(b.delay-m.delay)/b.delay*100:null,tp=b.thr?(m.thr-b.thr)/b.thr*100:0;
+ const V=[[m.thr,'trains done',(tp>=0?'+':'')+tp.toFixed(1)+'% vs Baseline'],[m.delay==null?'--':m.delay.toFixed(1),'mins/train',dl==null?'collecting data':(dl>=0?'-':'+')+Math.abs(dl).toFixed(1)+'% '+(dl>=0?'Reduction':'Increase')],
+ [m.dec_ms==null?'--':m.dec_ms.toFixed(2),'ms/decision','Instantly Adaptive'],[m.viol?'FAIL':'100%','secure',m.viol+' Block Violations']];
+ V.forEach((v,i)=>{set($('kv'+i),'kv'+i,String(v[0]));set($('ku'+i),'ku'+i,v[1]);set($('ke'+i),'ke'+i,v[2])})}
+/* ---- position of a train at render time (linear interpolation along its recorded path) ---- */
+function pos(tr,t){const a=tr.traj,n=a.length;if(!n||t<a[0][0]||t>a[n-1][0])return null;let k=tr._k||1;if(k>=n||a[k-1][0]>t)k=1;while(k<n-1&&a[k][0]<t)k++;tr._k=k;if(n==1)return a[0][1];
+ const[t0,i0]=a[k-1],[t1,i1]=a[k];return t1==t0?i1:i0+(i1-i0)*(t-t0)/(t1-t0)}
+const op=(h,t)=>h.t0<=t&&(h.t1===null||t<h.t1);
+/* ---- render clock: advances smoothly every frame and stays slightly behind the newest server snapshot ---- */
+function tick(dt){if(mode=='replay'){if(!paused)Tr=Math.min(Tr+spd*dt,D.endT);return}
+ if(D.paused)return;const target=D.t-spd*0.3,f=Math.max(.7,Math.min(1.4,1+(target-Tr)/(spd*0.8)));Tr=Math.max(0,Math.min(D.t,Tr+spd*dt*f))}
+/* ---- schematic: static SVG built once, trains/loops/signals updated in place ---- */
+function el(tag,at,par){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e}
+function build(){const st=D.stations,N=st.length,W=X0*2+(N-1)*SP,x=i=>X0+i*SP;sig=st.map(q=>q.code+q.loops).join();els={};ldEls=[];sgEls=[];scEls=[];
+ $('sch').style.width=W+'px';$('sch').innerHTML='';const svg=el('svg',{width:W,height:300,style:'position:absolute;left:0;top:0'},$('sch'));
+ el('line',{x1:x(0),x2:x(N-1),y1:146,y2:146,stroke:'#94a3b8','stroke-width':2},svg);el('line',{x1:x(0),x2:x(N-1),y1:158,y2:158,stroke:'#94a3b8','stroke-width':2},svg);
+ el('line',{x1:x(0),x2:x(N-1),y1:152,y2:152,stroke:'#cbd5e1','stroke-width':14,'stroke-dasharray':'3 9'},svg);
+ st.forEach((q,i)=>{const g=el('g',{style:'cursor:pointer'},svg);g.onclick=()=>{sel=i};el('path',{d:`M${x(i)-52} 112Q${x(i)} 62 ${x(i)+52} 112`,fill:'none',stroke:'#d6dbe3','stroke-width':3},g);
+  const ring=el('circle',{cx:x(i),cy:152,r:24,fill:'none',stroke:'#ea580c','stroke-width':3,class:'st-ring',opacity:0},g);const c=el('circle',{cx:x(i),cy:152,r:22,fill:'#fff',stroke:'#cbd5e1','stroke-width':4},g);scEls.push([c,ring]);
+  const t1=el('text',{x:x(i),y:157,'text-anchor':'middle','font-size':13,'font-weight':800},g);t1.textContent=q.code;const t2=el('text',{x:x(i),y:200,'text-anchor':'middle','font-size':14,'font-weight':800},g);t2.textContent=q.name;
+  ldEls.push(Array.from({length:q.total},(_,k)=>el('circle',{cx:x(i),cy:224+k*14,r:5,fill:'#10b981'},g)));
+  if(i<N-1){const r=el('rect',{x:x(i)+SP/2-14,y:134,width:28,height:36,rx:12,fill:'#1e293b'},svg);const a=el('circle',{cx:x(i)+SP/2,cy:145,r:5,fill:'#10b981',class:'sig'},svg);el('circle',{cx:x(i)+SP/2,cy:160,r:5,fill:'#475569'},svg);sgEls.push(a)}});
+ const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none';$('sch').appendChild(lay);$('sch')._lay=lay}
+function trainEl(t){let e=els[t.id];if(e)return e;const d=document.createElement('div');d.className='tr off '+(t.kind=='cargo'?'cargo':'')+(t.d<0?' dn':'');
+ const c1=t.kind=='cargo'?'#fbbf24':'#fb923c',c2=t.kind=='cargo'?'#b45309':'#c2410c';d.style.setProperty('--c1',c1);d.style.setProperty('--c2',c2);
+ d.innerHTML=`<div class="lab"><span>${t.d>0?'&#9654; ':'&#9664; '}${t.name}</span><small></small></div><div class="bd"></div>`;$('sch')._lay.appendChild(d);return els[t.id]={d,lab:d.firstChild,sm:d.firstChild.lastChild,s:'',h:null,row:t.id%3}}
+function drawSch(){const st=D.stations,N=st.length;if(sig!==st.map(q=>q.code+q.loops).join())build();const busy=new Array(N).fill(false);D.blocked.forEach(e=>busy[e]=true);
+ D.trains.forEach(t=>{const p=pos(t,Tr),e=trainEl(t);if(p===null){if(e.s!=='off'){e.d.classList.add('off');e.s='off'}return}
+  if(e.s==='off'){e.d.classList.remove('off');e.s=''}const h=D.holds.some(q=>q.train==t.id&&op(q,Tr));
+  e.d.style.transform=`translate3d(${(X0+p*SP).toFixed(1)}px,0,0)`;
+  if(e.h!==h){e.h=h;e.d.classList.toggle('held',h);e.sm.textContent=h?'Looped (Siding)':'Proceeding';e.lab.style.top=(h?64:(8+e.row*30))+'px'}else if(e.s===''&&e.lab.style.top==='')e.lab.style.top=(8+e.row*30)+'px';
+  const f=Math.floor(p);if(p>f&&f<N-1)busy[f]=true});
+ st.forEach((q,i)=>{const o=D.holds.filter(h=>h.st==i&&op(h,Tr)).length;ldEls[i].forEach((c,k)=>{const f=k<o?'#f97316':k<q.loops?'#10b981':'#cbd5e1';if(cache['l'+i+'_'+k]!==f){cache['l'+i+'_'+k]=f;c.setAttribute('fill',f)}});
+  const on=i==sel;if(cache['s'+i]!==on){cache['s'+i]=on;scEls[i][0].setAttribute('stroke',on?'#ea580c':'#cbd5e1');scEls[i][0].setAttribute('stroke-width',on?6:4);scEls[i][1].setAttribute('opacity',on?.7:0)}
+  if(i<N-1){const c=busy[i]?'#ef4444':'#10b981';if(cache['g'+i]!==c){cache['g'+i]=c;sgEls[i].setAttribute('fill',c)}}});
+ $('dayb').style.width=Math.min(100,Tr/14.4).toFixed(1)+'%'}
+function info(){const q=D.stations[sel],o=D.holds.filter(h=>h.st==sel&&op(h,Tr)).length;
+ const h=`<div style="font-size:17px;font-weight:800">Station Inspector: <span style="color:var(--o)">${q.name} (${q.code})</span></div><div class="hint" style="font-weight:700">Track Location: KM ${q.km} &nbsp;|&nbsp; Total Loop Lines: ${q.total} Lines &nbsp;|&nbsp; Loop lengths: ${q.lens.join('/')} m</div>`;
+ if(cache.ins!==h){cache.ins=h;$('ins').innerHTML=h}set($('av'),'av','Available Loops: '+(q.loops-o)+'/'+q.loops+' Available')}
+/* ---- Marey chart: grid built once, polylines updated ~8x/s, cursor every frame ---- */
+function marey(full){const st=D.stations,N=st.length,y=i=>45+i/(N-1)*310,x=t=>75+Math.min(t,1440)/1440*890,g=st.map(q=>q.code).join();
+ if(mcSig!==g){mcSig=g;mcLines={};let s='';for(let h=0;h<=24;h+=3)s+=`<line x1="${x(h*60)}" x2="${x(h*60)}" y1="45" y2="355" stroke="#e5e7eb"/><text x="${x(h*60)}" y="28" text-anchor="middle" font-size="12" fill="#64748b" font-weight="700">${String(h).padStart(2,'0')}:00</text>`;
+  st.forEach((q,i)=>s+=`<line x1="75" x2="965" y1="${y(i)}" y2="${y(i)}" stroke="#e5e7eb"/><text x="62" y="${y(i)+4}" text-anchor="end" font-size="12" fill="#334155" font-weight="800">${q.code}</text>`);
+  $('mc').innerHTML=s+'<g id="mcl"></g><line id="mcc" y1="45" y2="355" stroke="#0f172a" stroke-dasharray="4 4"/>';mcCur=$('mcc')}
+ mcCur.setAttribute('x1',x(Tr));mcCur.setAttribute('x2',x(Tr));if(!full)return;
+ D.trains.forEach(t=>{if(t.traj.length<2)return;let l=mcLines[t.id];if(!l){l=mcLines[t.id]=el('polyline',{fill:'none',stroke:t.kind=='cargo'?'#f59e0b':'#ea580c','stroke-width':t.kind=='cargo'?1.6:2.4,opacity:.85,'stroke-linejoin':'round'},$('mcl'))}
+  const pts=t.traj.filter(q=>q[0]<=Tr).map(([a,i])=>x(a).toFixed(1)+','+y(i).toFixed(1));const p=pos(t,Tr);if(p!==null&&pts.length)pts.push(x(Tr).toFixed(1)+','+y(p).toFixed(1));l.setAttribute('points',pts.join(' '))})}
+function feed(){const L=D.log;while(shown<L.length&&L[shown].t<=Tr){const e=L[shown++],c=e.k=='!'?'x':e.k=='i'?'i':'';$('feed').insertAdjacentHTML('afterbegin',`<div class="ev ${c}"><span class="ic">${e.k=='!'?'!':e.k=='i'?'i':'P'}</span><div>${e.m}<time>${hm(e.t)}</time></div></div>`)}}
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(D){tick(dt);drawSch();feed();marey(now-lastMc>120&&(lastMc=now,true));if(now-lastInfo>200){lastInfo=now;info();set($('clk'),'clk',(mode=='replay'?'REPLAY ':'LIVE ')+hm(Tr))}}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+async function hist(){const r=await (await fetch('/api/runs')).json();$('hist').innerHTML='<tr><th>#</th><th>Policy</th><th>Stations</th><th>Trains</th><th>Mode</th><th>Avg delay</th><th>FCFS delay</th><th>Change</th><th></th></tr>'+r.map(x=>`<tr><td>${x.id}</td><td>${x.policy.toUpperCase()}</td><td>${x.n}</td><td>${x.load}</td><td>${x.twoway?'two-way':'one-way'}${x.disrupt?', disruptions':''}</td><td>${x.avg_delay.toFixed(1)}</td><td>${x.base_delay.toFixed(1)}</td><td>${x.base_delay>0.05?((x.avg_delay-x.base_delay)/x.base_delay*100).toFixed(1)+'%':'-'}</td><td><button onclick="replay(${x.id})">Replay</button></td></tr>`).join('')}
+async function replay(id){if(es)es.close();D=await (await fetch('/api/runs/'+id)).json();mode='replay';Tr=0;shown=0;paused=false;sig='';mcSig='';$('pz').textContent='Pause';$('feed').innerHTML='';sel=0;kpis();window.scrollTo({top:0,behavior:'smooth'})}
+$('n').onchange=e=>{S.n=Math.max(2,Math.min(12,+e.target.value||5));e.target.value=S.n;S.maint=[];start()};
+$('ld').oninput=e=>$('lv').textContent=e.target.value+' Trains/Day';$('ld').onchange=e=>{S.load=+e.target.value;start()};
+const pol=p=>{S.policy=p;$('ba').classList.toggle('on',p=='ppo');$('bf').classList.toggle('on',p!='ppo');$('pol').textContent=p=='ppo'?'PPO Policy Active':'FCFS Policy Active';start()};
+$('ba').onclick=()=>pol('ppo');$('bf').onclick=()=>pol('fcfs');
+[['tw','twoway'],['di','disrupt'],['tt','tt']].forEach(([b,k])=>$(b).onclick=()=>{S[k]=!S[k];$(b).classList.toggle('on',S[k]);start()});
+$('pz').onclick=()=>{paused=!paused;$('pz').textContent=paused?'Resume':'Pause';if(mode=='live')post('/api/live/'+sid+'/ctl',{pause:paused})};
+$('sp').onchange=e=>{spd=+e.target.value;if(mode=='live')post('/api/live/'+sid+'/ctl',{speed:spd})};
+$('fl').onclick=()=>{if(mode=='live')post('/api/live/'+sid+'/ctl',{inject:'signal'})};$('bk').onclick=()=>{if(mode=='live')post('/api/live/'+sid+'/ctl',{inject:'breakdown'})};
+$('tm').onclick=()=>{const c=D.stations[sel].code,k=S.maint.indexOf(c);k<0?S.maint.push(c):S.maint.splice(k,1);start()};
+start();hist();
+</script></body></html>
