@@ -1,7 +1,5 @@
 # AI-Powered Railway Traffic Simulator
-Discrete-event simulation (SimPy) of a single-line railway section modelled as a
-NetworkX graph, with FCFS, rule-based and PPO dispatching, a live dashboard,
-and SQLite run history.
+Built an AI-powered railway traffic simulator using NetworkX and SimPy, modeling stations/tracks as a graph and running discrete-event train simulations with a priority-based AI dispatch algorithm that reduced average delay.
 
 ## Features
 - Two-way traffic, loop lengths, disruptions, timetable CSV import
